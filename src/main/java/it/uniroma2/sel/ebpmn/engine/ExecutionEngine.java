@@ -330,15 +330,21 @@ public class ExecutionEngine {
 					System.out.println("[ENGINE] - Advanced to time: " + simulationTime);
 				}
 			} else {
-				nextEventTimestamp = eventsList.getNextEvent().getTime();
-				if(nextEventTimestamp<simulationTime)
-					throw new PastEventException("Past Event: "  + eventsList.getNextEvent().getClass() + " timestamp: " + nextEventTimestamp);
-				//time advance
-				System.out.print("[ENGINE] - Current time: " + simulationTime);
-				if(config.getSimulationType().equals(SimulationConfig.SimulationType.DISTRIBUTED))
-					System.out.print(" RTI Logical Time: " + adapter.queryRTILogicalTime());
-				System.out.println(" advancing to time: " + nextEventTimestamp);
-				timeManager.advanceTo(nextEventTimestamp);
+				Event next = eventsList.getNextEvent();
+				nextEventTimestamp = next.getTime();
+				if (nextEventTimestamp < simulationTime)
+					throw new PastEventException("Past Event: " + next.getClass() + " timestamp: " + nextEventTimestamp);
+				/*
+				 * Time advance, only if the time changes: after a grant to time t (nextMessageRequest),
+				 * all the messages with timestamp <= t have already been delivered.
+				 */
+				if (nextEventTimestamp > simulationTime) {
+					System.out.print("[ENGINE] - Current time: " + simulationTime);
+					if (config.getSimulationType() == SimulationConfig.SimulationType.DISTRIBUTED)
+						System.out.print(" RTI Logical Time: " + adapter.queryRTILogicalTime());
+					System.out.println(" advancing to time: " + nextEventTimestamp);
+					timeManager.advanceTo(nextEventTimestamp);
+				}
 
 
 				/*
