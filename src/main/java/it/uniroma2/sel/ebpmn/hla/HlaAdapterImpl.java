@@ -301,6 +301,10 @@ public class HlaAdapterImpl implements HlaAdapter {
 
     @Override
     public void requestTimeAdvance(double time) {
+        // the advancing state is set BEFORE the request: the grant may arrive immediately
+        synchronized (ambassador) {
+            ambassador.setAdvancingState();
+        }
         try {
             rti.nextMessageRequest(timeFactory.makeTime(time));
         } catch (Exception e) {
@@ -327,7 +331,6 @@ public class HlaAdapterImpl implements HlaAdapter {
 
     @Override
     public void waitForTimeAdvanceGrant() throws InterruptedException {
-        ambassador.setAdvancingState();
         //wait for the RTI to invoke the timeAdvanceGrant callback
         synchronized (ambassador) {
             while(ambassador.isAdvancing()){
