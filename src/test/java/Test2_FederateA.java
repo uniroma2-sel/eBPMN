@@ -22,7 +22,7 @@ public class Test2_FederateA {
 
 	public static void main(String[] args) {
 		
-		CSVLogger log = new CSVLogger("src/test/resources/participantA.csv"); //logger
+		CSVLogger log = new CSVLogger("src/test/output/participantA.csv"); //logger
 		SimulationConfig config;
 		final int MIN=60; //minutes in a second
 

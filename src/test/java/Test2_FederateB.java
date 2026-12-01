@@ -1,11 +1,8 @@
 import it.uniroma2.sel.ebpmn.bpmn.Collaboration;
 import it.uniroma2.sel.ebpmn.bpmn.Participant;
-import it.uniroma2.sel.ebpmn.bpmn.RemoteNode;
 import it.uniroma2.sel.ebpmn.bpmn.events.End;
 import it.uniroma2.sel.ebpmn.bpmn.events.IntermediateMessageCatchEvent;
 import it.uniroma2.sel.ebpmn.bpmn.events.Start;
-import it.uniroma2.sel.ebpmn.bpmn.tasks.ReceiveTask;
-import it.uniroma2.sel.ebpmn.bpmn.tasks.SendTask;
 import it.uniroma2.sel.ebpmn.bpmn.tasks.Task;
 import it.uniroma2.sel.ebpmn.configuration.SimulationConfig;
 import it.uniroma2.sel.ebpmn.engine.ExecutionEngine;
@@ -22,7 +19,7 @@ public class Test2_FederateB {
 
 	public static void main(String[] args) {
 		
-		CSVLogger log = new CSVLogger("src/test/resources/participantB.csv"); //logger
+		CSVLogger log = new CSVLogger("src/test/output/participantB.csv"); //logger
 		SimulationConfig config;
 		final int MIN=60; //minutes in a second
 

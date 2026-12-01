@@ -1,5 +1,5 @@
 {
-  "outputFolder": "/Users/boccia/IdeaProjects/eBPMNv2/src/test/output/Test10/",
+  "outputFolder": "src/test/output/Test10/",
   "simulationType": "LOCAL",
   "timeUnit": "SECONDS",
   "simulationLength": 200.0,

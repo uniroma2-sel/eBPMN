@@ -36,3 +36,10 @@ build/
 
 ### Claude ###
 .claude/
+
+### Local notes ###
+fix_tests_and_performer.md
+refactoring_step*.md
+
+### Test output ###
+src/test/output/
