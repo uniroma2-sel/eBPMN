@@ -34,9 +34,6 @@ build/
 ### Mac OS ###
 .DS_Store
 
-### Claude ###
-.claude/
-
 ### Local notes ###
 fix_tests_and_performer.md
 refactoring_step*.md
